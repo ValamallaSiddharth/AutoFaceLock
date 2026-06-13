@@ -1,0 +1,5 @@
+dataset/
+trainer.yml
+venv/
+__pycache__/
+*.pyc
