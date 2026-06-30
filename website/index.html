@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AutoFaceLock Secure Vault — face authentication based file security built with Python and OpenCV.">
+  <title>AutoFaceLock Secure Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="#home"><span class="brand-mark">✓</span><span>AutoFaceLock</span></a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="site-nav"><a href="#about">About</a><a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#screenshots">Screenshots</a></nav>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="container hero-grid">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="status-dot"></span> Python + OpenCV Security</p>
+    <h1>AutoFaceLock<br><span>Secure Vault</span></h1>
+    <p class="hero-subtitle">Face Authentication Based File Security System</p>
+    <p class="hero-description">A practical security application that keeps private files locked and uses your face as the key. Access is temporary, controlled, and designed around privacy.</p>
+    <div class="hero-actions"><a class="button primary" href="#how-it-works">How It Works <span>→</span></a><a class="button secondary" href="#screenshots">View Screenshots</a></div>
+    <div class="trust-row"><span>✓ Local processing</span><span>✓ Temporary access</span><span>✓ Intruder logging</span></div>
+  </div>
+  <div class="scan-demo" aria-label="Animated face authentication illustration"><div class="scan-panel">
+    <div class="panel-top"><span><i></i><i></i><i></i></span><small>AUTHENTICATION ACTIVE</small></div>
+    <div class="face-frame"><b class="corner tl"></b><b class="corner tr"></b><b class="corner bl"></b><b class="corner br"></b><div class="face"><span class="head"></span><span class="shoulders"></span></div><span class="scan-line"></span></div>
+    <div class="scan-result"><span>✓</span><p><strong>Identity verified</strong><small>Secure access granted</small></p></div>
+  </div><div class="floating-chip chip-one">Encrypted files</div><div class="floating-chip chip-two">Face matched</div></div>
+</div></section>
+<section class="section" id="about"><div class="container about-grid">
+  <div><p class="section-label">About the project</p><h2>Privacy that recognizes <span>you.</span></h2></div>
+  <div class="about-copy"><p>AutoFaceLock Secure Vault is a simple way to protect important files without relying only on a password. When someone tries to open the protected folder, the software turns on the webcam and checks whether the face belongs to the authorized user.</p><p>Built with <strong>Python</strong> and <strong>OpenCV</strong>, it combines face authentication with temporary file access. Protected files appear only when access is approved, then return to a secure state after the work is complete.</p></div>
+</div></section>
+<section class="section section-alt" id="how-it-works"><div class="container">
+  <div class="section-heading"><p class="section-label">How it works</p><h2>From locked to open—and <span>secure again.</span></h2><p>Six clear steps keep access simple for the owner and difficult for everyone else.</p></div>
+  <div class="steps">
+    <article class="step-card"><em>01</em><span class="line-icon">⌁</span><h3>Open request</h3><p>The user tries to open the protected folder.</p></article>
+    <article class="step-card"><em>02</em><span class="line-icon">◎</span><h3>Face scan</h3><p>The webcam activates and checks the face.</p></article>
+    <article class="step-card"><em>03</em><span class="line-icon success">✓</span><h3>User verified</h3><p>The authorized user is detected and approved.</p></article>
+    <article class="step-card"><em>04</em><span class="line-icon">▣</span><h3>Temporary access</h3><p>Files open safely inside <code>temp_vault</code>.</p></article>
+    <article class="step-card"><em>05</em><span class="line-icon success">↻</span><h3>Vault removed</h3><p>After work, <code>temp_vault</code> is removed again.</p></article>
+    <article class="step-card"><em>06</em><span class="line-icon danger">×</span><h3>Intruder blocked</h3><p>Unauthorized users are denied and can be logged.</p></article>
+  </div>
+</div></section>
+<section class="section" id="features"><div class="container">
+  <div class="section-heading"><p class="section-label">Core features</p><h2>Built around practical <span>file protection.</span></h2></div>
+  <div class="feature-grid">
+    <article class="feature-card"><span>◎</span><h3>Face authentication</h3><p>Uses webcam input to verify the person requesting access.</p></article>
+    <article class="feature-card"><span>◫</span><h3>Temporary vault access</h3><p>Reveals protected files only for the approved session.</p></article>
+    <article class="feature-card"><span>⊘</span><h3>Unauthorized blocking</h3><p>Refuses access when a face is not recognized.</p></article>
+    <article class="feature-card"><span>◉</span><h3>Intruder evidence</h3><p>Can save an image and log failed access attempts.</p></article>
+    <article class="feature-card"><span>◇</span><h3>File privacy</h3><p>Keeps sensitive personal or work files protected.</p></article>
+    <article class="feature-card"><span>→</span><h3>Simple user flow</h3><p>Security happens naturally when the folder is opened.</p></article>
+  </div>
+</div></section>
+<section class="section advantages"><div class="container advantages-grid">
+  <div><p class="section-label">Why it matters</p><h2>A security project with <span>real-world value.</span></h2><p class="muted">AutoFaceLock turns computer vision into a useful, easy-to-explain layer of everyday privacy.</p></div>
+  <div class="advantage-list">
+    <div><span>✓</span><p><strong>Protects private files</strong><small>Keeps personal and sensitive information controlled.</small></p></div>
+    <div><span>✓</span><p><strong>Reduces unauthorized access</strong><small>Verifies identity before files become visible.</small></p></div>
+    <div><span>✓</span><p><strong>Easy to use</strong><small>No complicated steps in the normal access flow.</small></p></div>
+    <div><span>✓</span><p><strong>A strong live demo</strong><small>Shows computer vision solving a practical problem.</small></p></div>
+    <div><span>✓</span><p><strong>Useful in many settings</strong><small>Fits student, laptop, and office use cases.</small></p></div>
+  </div>
+</div></section>
+<section class="section section-alt" id="screenshots"><div class="container">
+  <div class="section-heading heading-row"><div><p class="section-label">Project gallery</p><h2>See AutoFaceLock <span>in action.</span></h2></div><p>Add your project captures to bring this section to life.</p></div>
+  <div class="screenshot-grid">
+    <article class="screenshot-card"><div class="placeholder"><span>＋</span><strong>Add screenshot here</strong><small>Face authentication screen</small></div><div class="caption"><span>01</span><p><strong>Face verification</strong><small>Webcam authentication in progress</small></p></div></article>
+    <article class="screenshot-card"><div class="placeholder"><span>＋</span><strong>Add screenshot here</strong><small>Vault access screen</small></div><div class="caption"><span>02</span><p><strong>Secure vault</strong><small>Temporary access after approval</small></p></div></article>
+    <article class="screenshot-card"><div class="placeholder"><span>＋</span><strong>Add screenshot here</strong><small>Access denied screen</small></div><div class="caption"><span>03</span><p><strong>Intruder detection</strong><small>Unauthorized access blocked and recorded</small></p></div></article>
+  </div>
+</div></section>
+<section class="section" id="uses"><div class="container"><div class="section-heading"><p class="section-label">Real-world uses</p><h2>One idea, several <span>useful settings.</span></h2></div>
+  <div class="use-grid"><article><span>01</span><h3>Student projects</h3><p>Protect code, reports, research, and original work.</p></article><article><span>02</span><h3>Personal laptops</h3><p>Keep private documents away from other device users.</p></article><article><span>03</span><h3>Office files</h3><p>Add security to confidential local documents.</p></article><article><span>04</span><h3>Security demos</h3><p>Demonstrate authentication and access control.</p></article></div>
+</div></section>
+</main>
+<footer><div class="container footer-wrap"><a class="brand" href="#home"><span class="brand-mark">✓</span><span>AutoFaceLock</span></a><p>AutoFaceLock Secure Vault <span>|</span> Project Expo Website</p><a href="#home" class="back-top">↑</a></div></footer>
+<script src="script.js"></script>
+</body></html>

@@ -1,5 +1,46 @@
-dataset/
-trainer.yml
+# Virtual Environment
 venv/
+.venv/
+
+# Python Cache
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+
+# Temporary Decrypted Vault Files
+temp_vault/
+opened_vault/
+vault/
+My_Private_Folder/
+
+# Hidden Encrypted Vault Storage
+.vault_store/
+*.afl
+*.tmp
+
+# Generated Logs
+access_log.txt
+
+# Training Data
+dataset/
+
+# Intruder Images
+intruders/
+
+# Trained Model
+trainer.yml
+labels.txt
+
+# Encryption Keys - IMPORTANT
+secret.key
+vault.key
+*.key
+
+# OS / Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+# Encrypted web vault and verified migration backups
+secure_storage/
+vault_old_backup*/

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AutoFaceLock Secure Vault — local face-authenticated file protection.">
+  <title>AutoFaceLock Secure Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#home"><img class="brand-logo" src="{{ url_for('static', filename='assets/autofacelock-logo.svg') }}" alt=""><span>AutoFaceLock</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#how-it-works">How it works</a><a href="#vault-control">Secure Vault</a><a href="#uses">Uses</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home"><div class="container hero-grid">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="status-dot"></span> Local Python + OpenCV Security</p>
+    <h1>AutoFaceLock<br><span>Secure Vault</span></h1>
+    <p class="hero-subtitle">Your face is the key to your private files.</p>
+    <p class="hero-description">Upload files into a protected local vault, verify your identity with the webcam, and access a temporary copy only for as long as you need it.</p>
+    <div class="hero-actions"><a class="button primary" href="#vault-control">Open Vault Controls <span>→</span></a><a class="button secondary" href="#how-it-works">How It Works</a></div>
+    <div class="trust-row"><span>✓ Local processing</span><span>✓ Temporary access</span><span>✓ Intruder logging</span></div>
+  </div>
+  <div class="scan-demo" aria-label="Animated face scan illustration"><div class="scan-panel">
+    <div class="panel-top"><span><i></i><i></i><i></i></span><small>AUTHENTICATION READY</small></div>
+    <div class="face-frame"><b class="corner tl"></b><b class="corner tr"></b><b class="corner bl"></b><b class="corner br"></b><img class="biometric-portrait" src="{{ url_for('static', filename='assets/biometric-wireframe-face-v2.png') }}" alt="Wireframe biometric face scan illustration"><span class="scan-line"></span></div>
+    <div class="scan-result"><span>✓</span><p><strong>Local face verification</strong><small>Webcam data stays on this computer</small></p></div>
+  </div></div>
+</div></section>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}<div class="toast-stack" aria-live="polite">
+    {% for category, message in messages %}<div class="toast {{ category }}"><span>{{ '✓' if category == 'success' else '!' }}</span><p>{{ message }}</p><button type="button" aria-label="Dismiss message">×</button></div>{% endfor %}
+  </div>{% endif %}
+{% endwith %}
+
+<section class="section section-alt" id="how-it-works"><div class="container">
+  <div class="section-heading"><p class="section-label">Project flow</p><h2>Four steps from upload to <span>secure again.</span></h2><p>A simple workflow keeps protected files useful without leaving them exposed.</p></div>
+  <div class="project-flow-grid"><article><em>01</em><span>↑</span><h3>Upload securely</h3><p>Upload files or complete folders into the protected vault.</p></article><article><em>02</em><span>◎</span><h3>Verify your face</h3><p>The webcam checks your identity using OpenCV recognition.</p></article><article><em>03</em><span>✓</span><h3>Access temporarily</h3><p>Approved files become available through <code>temp_vault</code>.</p></article><article><em>04</em><span>⌁</span><h3>Lock cleanly</h3><p>Locking removes the temporary files and hides the list again.</p></article></div>
+</div></section>
+
+<section class="section why-section" id="about"><div class="container why-grid"><div><p class="section-label">Why this project</p><h2>Privacy needs more than a <span>normal folder.</span></h2></div><div class="why-message"><span class="quote-mark">“</span><p>Normal folders can be opened by anyone using the system. AutoFaceLock adds face authentication before showing private files, making file access more secure and user-friendly.</p></div></div></section>
+
+<section class="section temp-flow-section"><div class="container"><div class="section-heading"><p class="section-label">How temp_vault works</p><h2>Protected originals. <span>Temporary access.</span></h2><p>The website never displays files directly from protected storage.</p></div><div class="temp-flow"><article><span class="flow-icon">▣</span><small>Protected storage</small><h3><code>vault.dat</code></h3><p>Stores the encrypted protected archive without visible filenames.</p></article><i>→</i><article><span class="flow-icon green">◎</span><small>Face approved</small><h3>Authentication</h3><p>The webcam confirms the authorized user.</p></article><i>→</i><article><span class="flow-icon">◫</span><small>Working copy</small><h3><code>temp_vault/</code></h3><p>Created after approval and used by the website.</p></article><i>→</i><article><span class="flow-icon red">⌁</span><small>Lock again</small><h3>Temporary removal</h3><p>Locking deletes <code>temp_vault</code>.</p></article></div></div></section>
+
+<section class="section section-alt core-section"><div class="container"><div class="section-heading"><p class="section-label">Core features</p><h2>Practical security, kept <span>local.</span></h2></div><div class="core-grid"><article><span>◎</span><h3>Face Authentication</h3><p>Verifies identity through the existing webcam model.</p></article><article><span>▣</span><h3>Protected Vault Storage</h3><p>Keeps original files separate from the visible interface.</p></article><article><span>◫</span><h3>Temporary Working Copy</h3><p>Provides access only through <code>temp_vault</code>.</p></article><article><span>⊘</span><h3>Unauthorized Blocking</h3><p>Unknown and unauthorized faces cannot unlock files.</p></article><article><span>◉</span><h3>Intruder Logging</h3><p>Records failed attempts and can save intruder images.</p></article><article><span>◇</span><h3>Local Processing</h3><p>Authentication and file handling stay on this computer.</p></article></div></div></section>
+
+<section class="section section-alt" id="vault-control"><div class="container">
+  <div class="section-heading"><p class="section-label">Vault control center</p><h2>Protect, verify, <span>access.</span></h2><p>Everything runs locally on this computer.</p></div>
+  <div class="vault-dashboard">
+    <aside class="status-card {{ 'unlocked' if unlocked else 'locked' }}">
+      <div class="status-top"><span class="status-icon">{{ '✓' if unlocked else '⌁' }}</span><span class="status-badge">{{ 'Unlocked' if unlocked else 'Locked' }}</span></div>
+      <h3>Vault is {{ 'unlocked' if unlocked else 'locked' }}</h3>
+      <p>{% if unlocked %}Face authentication succeeded. Your temporary working files are available below.{% else %}Protected filenames are hidden. Authenticate with your face to view and open them.{% endif %}</p>
+      <div class="status-meta"><span><small>Protected storage</small><strong>vault.dat</strong></span><span><small>Working copy</small><strong>{{ 'Active' if unlocked else 'Removed' }}</strong></span></div>
+      <div class="vault-security-visual" aria-hidden="true">
+        <img src="{{ url_for('static', filename='assets/autofacelock-logo.svg') }}" alt="">
+        <div>
+          <strong>{{ 'Secure workspace active' if unlocked else 'Encrypted vault protected' }}</strong>
+          <small>{{ 'Files are available through temp_vault' if unlocked else 'Original filenames stay encrypted in vault.dat' }}</small>
+        </div>
+        <span class="security-pulse"></span>
+      </div>
+      <div class="vault-actions">
+        <form action="{{ url_for('unlock') }}" method="post" class="unlock-form"><button class="button primary full" type="submit" {% if unlocked %}disabled{% endif %}><span class="button-icon">◎</span>{{ 'Vault Unlocked' if unlocked else 'Unlock with Face' }}</button></form>
+        <form action="{{ url_for('lock') }}" method="post" class="lock-form"><button class="button danger-button full" type="submit" {% if not unlocked %}disabled{% endif %}><span class="button-icon">⌁</span>Lock Vault</button></form>
+      </div>
+      <p class="camera-note"><span></span> Unlocking opens your webcam verification window.</p>
+    </aside>
+
+    <div class="upload-card">
+      <div class="card-heading"><span class="card-icon">↑</span><div><p class="section-label">Add protected files</p><h3>Upload to your secure vault</h3></div></div>
+      <form action="/vault/add-files" method="POST" enctype="multipart/form-data" class="upload-form">
+        <div class="drop-zone">
+          <input id="file-input" type="file" name="files" multiple>
+          <span class="upload-symbol">＋</span><strong>Choose files</strong><p>Use Ctrl or Shift to select more than one file</p><label for="file-input" class="select-link">Browse files</label>
+        </div>
+        <div class="folder-row"><div><span class="folder-icon">▱</span><p><strong>Upload a complete folder</strong><small>Folder structure will be preserved safely.</small></p></div><label class="folder-button" for="folder-input">Choose folder</label><input id="folder-input" type="file" name="files" webkitdirectory directory multiple></div>
+        <div class="selection-summary" hidden><span>✓</span><p><strong>No files selected</strong><small>Ready to add to the vault</small></p></div>
+        <button class="button primary full upload-submit" type="submit">Add to Secure Vault <span>→</span></button>
+      </form>
+      <p class="privacy-note">Files are encrypted locally inside <code>secure_storage/vault.dat</code>. Uploading does not unlock or reveal existing files.</p>
+    </div>
+  </div>
+
+  <div class="howto-guide"><div><p class="section-label">Quick start</p><h3>How to use the vault</h3></div><ol><li><span>1</span>Upload files or folder</li><li><span>2</span>Click Unlock with Face</li><li><span>3</span>Access files from temp_vault</li><li><span>4</span>Click Lock Vault</li></ol></div>
+
+  <section class="file-panel {{ 'is-visible' if unlocked else '' }}" id="vault-files">
+    {% if unlocked %}
+      <div class="file-panel-head"><div><p class="section-label">Authenticated access</p><h3>Temporary vault files</h3></div><span class="file-count">{{ total_file_count }} file{{ '' if total_file_count == 1 else 's' }}</span></div>
+      {% if folders %}<div class="folder-grid">
+      {% for folder in folders %}<article class="folder-card">
+        <div class="folder-main"><span class="folder-large">▰</span><div><strong>{{ folder.name }}</strong><small>{{ folder.file_count }} file{{ '' if folder.file_count == 1 else 's' }} · {{ folder.size }}</small></div></div>
+        <div class="folder-toolbar">
+          <details class="folder-open"><summary>Open</summary><div class="folder-contents">{% if folder.files %}{% for item in folder.files %}<div class="folder-file"><span>▤</span><p><strong>{{ item.name }}</strong><small>{{ item.inside_path }} · {{ item.size }}</small></p><a href="{{ url_for('open_file', filename=item.relative_path) }}" target="_blank" rel="noopener">Open</a><a href="{{ url_for('download', filename=item.relative_path) }}">Download</a></div>{% endfor %}{% else %}<p class="empty-folder">This folder is empty.</p>{% endif %}</div></details>
+          
+        </div>
+      </article>{% endfor %}
+      </div>{% endif %}
+      {% if files %}<div class="file-table-wrap"><table class="file-table"><thead><tr><th>File</th><th>Size</th><th>Modified</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
+      {% for file in files %}<tr><td><span class="file-type">▤</span><p><strong>{{ file.name }}</strong><small>{{ file.folder }}</small></p></td><td>{{ file.size }}</td><td>{{ file.modified }}</td><td><a href="{{ url_for('open_file', filename=file.relative_path) }}" target="_blank" rel="noopener">Open</a><a class="download-link" href="{{ url_for('download', filename=file.relative_path) }}">Download</a></td></tr>{% endfor %}
+      </tbody></table></div>{% elif not folders %}<div class="empty-state"><span>◇</span><h4>Your temporary vault is empty</h4><p>Upload a file above and it will appear here.</p></div>{% endif %}
+    {% else %}<div class="locked-files"><span>⌁</span><h3>File list hidden</h3><p>Unlock the vault with face authentication to see protected files.</p></div>{% endif %}
+  </section>
+</div></section>
+
+<section class="section uses-section" id="uses"><div class="container"><div class="section-heading"><p class="section-label">Real-world uses</p><h2>Local privacy for <span>everyday work.</span></h2></div><div class="use-grid"><article><span>01</span><h3>Student projects</h3><p>Protect code, research, reports, and original work.</p></article><article><span>02</span><h3>Personal laptops</h3><p>Keep private documents away from other users.</p></article><article><span>03</span><h3>Office files</h3><p>Add identity checks to confidential local files.</p></article><article><span>04</span><h3>Security demos</h3><p>Show computer vision and access control in action.</p></article></div></div></section>
+</main>
+<footer><div class="container footer-wrap"><a class="brand" href="#home"><img class="brand-logo" src="{{ url_for('static', filename='assets/autofacelock-logo.svg') }}" alt=""><span>AutoFaceLock</span></a><p>AutoFaceLock Secure Vault <span>|</span> Local Flask Application</p><a class="back-top" href="#home" aria-label="Back to top">↑</a></div></footer>
+<div class="auth-overlay" hidden><div class="auth-dialog"><div class="mini-scan"><span></span></div><h3>Starting face verification</h3><p>Look at the webcam window to continue.</p></div></div>
+<script src="{{ url_for('static', filename='script.js', v='9') }}"></script>
+</body></html>

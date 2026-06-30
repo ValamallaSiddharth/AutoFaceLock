@@ -1,29 +1,47 @@
 import cv2
 import os
 import numpy as np
+from PIL import Image
 
 dataset_path = "dataset"
+
+recognizer = cv2.face.LBPHFaceRecognizer_create()
+
+face_cascade = cv2.CascadeClassifier(
+    cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
+)
 
 faces = []
 labels = []
 
-for image_name in os.listdir(dataset_path):
+label_map = {}
+current_id = 0
 
-    image_path = os.path.join(dataset_path, image_name)
+for person in os.listdir(dataset_path):
+    person_path = os.path.join(dataset_path, person)
 
-    img = cv2.imread(image_path, cv2.IMREAD_GRAYSCALE)
+    label_map[current_id] = person
 
-    if img is None:
-        continue
+    for img_name in os.listdir(person_path):
+        img_path = os.path.join(person_path, img_name)
 
-    faces.append(img)
-    labels.append(1)
+        img = Image.open(img_path).convert("L")
+        img_np = np.array(img, "uint8")
 
-recognizer = cv2.face.LBPHFaceRecognizer_create()
+        detected = face_cascade.detectMultiScale(img_np, 1.3, 5)
+
+        for (x, y, w, h) in detected:
+            faces.append(img_np[y:y+h, x:x+w])
+            labels.append(current_id)
+
+    current_id += 1
 
 recognizer.train(faces, np.array(labels))
-
 recognizer.save("trainer.yml")
 
+# save labels
+with open("labels.txt", "w") as f:
+    for id, name in label_map.items():
+        f.write(f"{id},{name}\n")
+
 print("Training completed!")
-print("trainer.yml created successfully")
